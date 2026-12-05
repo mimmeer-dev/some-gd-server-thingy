@@ -305,8 +305,8 @@ async function saveLeaderboard(type) {
     dataFile.write(await getData.bytes())
 }
 
-saveLeaderboard("creators")
-saveLeaderboard("demons")
-saveLeaderboard("moons")
-saveLeaderboard("stars")
-saveLeaderboard("usercoins")
+await saveLeaderboard("creators")
+await saveLeaderboard("demons")
+await saveLeaderboard("moons")
+await saveLeaderboard("stars")
+await saveLeaderboard("usercoins")
