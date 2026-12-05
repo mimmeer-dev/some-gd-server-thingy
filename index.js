@@ -271,3 +271,42 @@ function decodeElements(value,index) {
     }
     return elements
 }
+
+// Get leaderboards
+async function fetchLeaderBoardFile(type) {
+    let leaderFile
+    try {
+        leaderFile = await fetch(`https://geometrydash.com/data/top-${type}.json`)
+    }
+    catch {
+        console.log("Fetch error")
+        return -3
+    }
+    if (!newsFile.ok) {
+        console.log(`Error: Connection Failed (${leaderFile.status} - ${leaderFile.statusText})`)
+        return -1
+    }
+    let content = await leaderFile.text()
+    if (typeof content != "string") {
+        console.log(`Error: Content is not a string. (${content})`)
+        return -2
+    }
+    return content
+}
+
+async function saveLeaderboard(type) {
+    let getData = await fetchLeaderBoardFile(type)
+    let dataFile = fs.createWriteStream(`./output/${type}.json`, "binary");
+    if (typeof getData == "number") {
+        console.log(`Download Error for leaaderboard ${type}!`)
+        console.log("Skipped download")
+        return
+    }
+    dataFile.write(await getData.bytes())
+}
+
+saveLeaderboard("creators")
+saveLeaderboard("demons")
+saveLeaderboard("moons")
+saveLeaderboard("stars")
+saveLeaderboard("usercoins")
