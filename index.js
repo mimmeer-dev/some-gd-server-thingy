@@ -282,7 +282,7 @@ async function fetchLeaderBoardFile(type) {
         console.log("Fetch error")
         return -3
     }
-    if (!newsFile.ok) {
+    if (!leaderFile.ok) {
         console.log(`Error: Connection Failed (${leaderFile.status} - ${leaderFile.statusText})`)
         return -1
     }
