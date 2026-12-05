@@ -302,7 +302,7 @@ async function saveLeaderboard(type) {
         console.log("Skipped download")
         return
     }
-    dataFile.write(await getData.bytes())
+    dataFile.write(getData)
 }
 
 await saveLeaderboard("creators")
